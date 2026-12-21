@@ -1,0 +1,30 @@
+sequenceDiagram
+autonumber
+actor bib as Bibliotecário
+participant menu as :Menu
+participant b as b:Biblioteca
+participant emp as emp:Emprestimo
+participant e as e:Exemplar
+participant mu as mu:Multa
+
+bib->>menu: registrar devolução(codigo, dataDevolucao)
+menu->>b: RealizarDevolucao(codigo, data)
+b->>b: BuscarExemplar(codigo)
+b->>b: localizar empréstimo ativo do exemplar
+alt nenhum empréstimo ativo
+  b--)menu: throw EntidadeNaoEncontradaException
+end
+b->>emp: RegistrarDevolucao(data)
+b->>e: MarcarDevolvido()
+b->>b: AplicarMulta(emp)
+b->>emp: DiasAtraso(DataDevolucao)
+emp-->>b: dias
+opt dias > 0 (devolução após o prazo)
+  b->>mu: «create» Multa(emp, dias, RegrasBiblioteca.MultaPorDia)
+  b->>emp: AnexarMulta(mu)
+  Note right of mu: Valor = DiasAtraso x ValorPorDia<br/>(dias corridos)
+end
+b-->>menu: emprestimo (com Multa, se houver)
+menu->>b: ProximaReservaDe(livro)
+b-->>menu: reserva?
+menu-->>bib: comprovante + valor da multa + aviso de reserva

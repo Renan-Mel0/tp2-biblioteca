@@ -1,0 +1,16 @@
+C:\Users\renan\OneDrive\Documentos\InfNet\Projeto-Bloco-Java-C#\TP-2\TP2-Biblioteca\biblioteca-tp2\src\bin\Debug\net10.0\BibliotecaUniversitaria.exe
+C:\Users\renan\OneDrive\Documentos\InfNet\Projeto-Bloco-Java-C#\TP-2\TP2-Biblioteca\biblioteca-tp2\src\bin\Debug\net10.0\BibliotecaUniversitaria.deps.json
+C:\Users\renan\OneDrive\Documentos\InfNet\Projeto-Bloco-Java-C#\TP-2\TP2-Biblioteca\biblioteca-tp2\src\bin\Debug\net10.0\BibliotecaUniversitaria.runtimeconfig.json
+C:\Users\renan\OneDrive\Documentos\InfNet\Projeto-Bloco-Java-C#\TP-2\TP2-Biblioteca\biblioteca-tp2\src\bin\Debug\net10.0\BibliotecaUniversitaria.runtimeconfig.dev.json
+C:\Users\renan\OneDrive\Documentos\InfNet\Projeto-Bloco-Java-C#\TP-2\TP2-Biblioteca\biblioteca-tp2\src\bin\Debug\net10.0\BibliotecaUniversitaria.dll
+C:\Users\renan\OneDrive\Documentos\InfNet\Projeto-Bloco-Java-C#\TP-2\TP2-Biblioteca\biblioteca-tp2\src\bin\Debug\net10.0\BibliotecaUniversitaria.pdb
+C:\Users\renan\OneDrive\Documentos\InfNet\Projeto-Bloco-Java-C#\TP-2\TP2-Biblioteca\biblioteca-tp2\src\obj\Debug\net10.0\BibliotecaUniversitaria.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\renan\OneDrive\Documentos\InfNet\Projeto-Bloco-Java-C#\TP-2\TP2-Biblioteca\biblioteca-tp2\src\obj\Debug\net10.0\BibliotecaUniversitaria.AssemblyInfoInputs.cache
+C:\Users\renan\OneDrive\Documentos\InfNet\Projeto-Bloco-Java-C#\TP-2\TP2-Biblioteca\biblioteca-tp2\src\obj\Debug\net10.0\BibliotecaUniversitaria.AssemblyInfo.cs
+C:\Users\renan\OneDrive\Documentos\InfNet\Projeto-Bloco-Java-C#\TP-2\TP2-Biblioteca\biblioteca-tp2\src\obj\Debug\net10.0\BibliotecaUniversitaria.csproj.CoreCompileInputs.cache
+C:\Users\renan\OneDrive\Documentos\InfNet\Projeto-Bloco-Java-C#\TP-2\TP2-Biblioteca\biblioteca-tp2\src\obj\Debug\net10.0\BibliotecaUniversitaria.dll
+C:\Users\renan\OneDrive\Documentos\InfNet\Projeto-Bloco-Java-C#\TP-2\TP2-Biblioteca\biblioteca-tp2\src\obj\Debug\net10.0\refint\BibliotecaUniversitaria.dll
+C:\Users\renan\OneDrive\Documentos\InfNet\Projeto-Bloco-Java-C#\TP-2\TP2-Biblioteca\biblioteca-tp2\src\obj\Debug\net10.0\BibliotecaUniversitaria.pdb
+C:\Users\renan\OneDrive\Documentos\InfNet\Projeto-Bloco-Java-C#\TP-2\TP2-Biblioteca\biblioteca-tp2\src\obj\Debug\net10.0\BibliotecaUniversitaria.genruntimeconfig.cache
+C:\Users\renan\OneDrive\Documentos\InfNet\Projeto-Bloco-Java-C#\TP-2\TP2-Biblioteca\biblioteca-tp2\src\obj\Debug\net10.0\ref\BibliotecaUniversitaria.dll
+C:\Users\renan\OneDrive\Documentos\InfNet\Projeto-Bloco-Java-C#\TP-2\TP2-Biblioteca\biblioteca-tp2\src\obj\Debug\net10.0\Bibliote.6DC82850.Up2Date

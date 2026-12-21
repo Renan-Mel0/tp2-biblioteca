@@ -1,0 +1,24 @@
+digraph G {
+  label="Diagrama de Comunicação - Cenário 1: Realizar Empréstimo";
+  labelloc=t; fontsize=20; fontname="DejaVu Sans";
+  rankdir=TB; nodesep=1.2; ranksep=0.9; pad=0.3;
+  node [shape=box, style=filled, fillcolor="#FDFDFD", fontname="DejaVu Sans", fontsize=14, margin="0.2,0.12"];
+  edge [fontname="DejaVu Sans", fontsize=12, arrowsize=1.1];
+
+  bib  [shape=box, style="rounded,filled", fillcolor="#EEF3FB", label="Bibliotecário\n«ator»"];
+  menu [label=<<U>:Menu</U>>];
+  b    [label=<<U>b : Biblioteca</U>>];
+  m    [label=<<U>m : Membro</U>>];
+  e    [label=<<U>e : Exemplar</U>>];
+  emp  [label=<<U>emp : Emprestimo</U>>];
+  r    [label=<<U>r : Reserva</U>>];
+
+  bib  -> menu [label="1: solicitarEmprestimo(matricula, codigo)", dir=both, arrowtail=none];
+  menu -> b    [label="2: RealizarEmprestimo(matricula, codigo, data)"];
+  b    -> b    [label="2.1: BuscarMembro(matricula)\l2.2: BuscarExemplar(codigo)\l2.4: EmprestimosAtivosDe(matricula)\l"];
+  b    -> e    [label="2.3: Disponivel\l2.7: MarcarEmprestado()\l"];
+  b    -> m    [label="2.5: LimiteEmprestimos"];
+  b    -> emp  [label="2.6: «create» Emprestimo(e, m, data)"];
+  emp  -> m    [label="2.6.1: PrazoEmprestimoDias"];
+  b    -> r    [label="2.8: [reserva ativa] Atender()"];
+}

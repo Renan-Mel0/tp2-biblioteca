@@ -1,0 +1,19 @@
+digraph G {
+  label="Diagrama de Comunicação - Cenário 3: Reservar Livro";
+  labelloc=t; fontsize=20; fontname="DejaVu Sans";
+  rankdir=TB; nodesep=1.2; ranksep=0.9; pad=0.3;
+  node [shape=box, style=filled, fillcolor="#FDFDFD", fontname="DejaVu Sans", fontsize=14, margin="0.2,0.12"];
+  edge [fontname="DejaVu Sans", fontsize=12, arrowsize=1.1];
+
+  ator [shape=box, style="rounded,filled", fillcolor="#EEF3FB", label="Membro\n«ator»"];
+  menu [label=<<U>:Menu</U>>];
+  b    [label=<<U>b : Biblioteca</U>>];
+  l    [label=<<U>l : Livro</U>>];
+  res  [label=<<U>res : Reserva</U>>];
+
+  ator -> menu [label="1: solicitarReserva(isbn, matricula)"];
+  menu -> b    [label="2: ReservarLivro(isbn, matricula, data)"];
+  b    -> b    [label="2.1: BuscarLivro(isbn)\l2.2: BuscarMembro(matricula)\l2.5: verificarDuplicidade()\l2.7: adicionar a _reservas\l"];
+  b    -> l    [label="2.3: TemExemplarDisponivel\l2.4: TemExemplarEmprestado\l"];
+  b    -> res  [label="2.6: «create» Reserva(l, m, data)"];
+}

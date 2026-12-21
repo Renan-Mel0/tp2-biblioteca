@@ -1,0 +1,12 @@
+classDiagram
+direction TB
+class Exception {
+  <<System>>
+}
+Exception <|-- BibliotecaException
+BibliotecaException <|-- DadoInvalidoException
+BibliotecaException <|-- EntidadeNaoEncontradaException
+BibliotecaException <|-- CadastroDuplicadoException
+BibliotecaException <|-- ExemplarIndisponivelException
+BibliotecaException <|-- LimiteEmprestimosExcedidoException
+BibliotecaException <|-- ReservaNaoPermitidaException

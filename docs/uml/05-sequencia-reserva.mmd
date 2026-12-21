@@ -1,0 +1,29 @@
+sequenceDiagram
+autonumber
+actor ator as Membro
+participant menu as :Menu
+participant b as b:Biblioteca
+participant l as l:Livro
+participant res as res:Reserva
+
+ator->>menu: solicitar reserva(isbn, matricula)
+menu->>b: ReservarLivro(isbn, matricula, data)
+b->>b: BuscarLivro(isbn)
+b->>b: BuscarMembro(matricula)
+b->>l: TemExemplarDisponivel
+l-->>b: bool
+alt há exemplar disponível
+  b--)menu: throw ReservaNaoPermitidaException
+end
+b->>l: TemExemplarEmprestado
+l-->>b: bool
+alt nenhum exemplar emprestado
+  b--)menu: throw ReservaNaoPermitidaException
+end
+alt reserva ativa duplicada ou membro já possui o livro
+  b--)menu: throw ReservaNaoPermitidaException
+end
+b->>res: «create» Reserva(l, m, data)
+b->>b: adicionar a _reservas
+b-->>menu: reserva
+menu-->>ator: confirmação da reserva

@@ -1,0 +1,21 @@
+digraph G {
+  label="Diagrama de Comunicação - Cenário 2: Devolução com Multa por Atraso";
+  labelloc=t; fontsize=20; fontname="DejaVu Sans";
+  rankdir=TB; nodesep=1.2; ranksep=0.9; pad=0.3;
+  node [shape=box, style=filled, fillcolor="#FDFDFD", fontname="DejaVu Sans", fontsize=14, margin="0.2,0.12"];
+  edge [fontname="DejaVu Sans", fontsize=12, arrowsize=1.1];
+
+  bib  [shape=box, style="rounded,filled", fillcolor="#EEF3FB", label="Bibliotecário\n«ator»"];
+  menu [label=<<U>:Menu</U>>];
+  b    [label=<<U>b : Biblioteca</U>>];
+  emp  [label=<<U>emp : Emprestimo</U>>];
+  e    [label=<<U>e : Exemplar</U>>];
+  mu   [label=<<U>mu : Multa</U>>];
+
+  bib  -> menu [label="1: registrarDevolucao(codigo, data)"];
+  menu -> b    [label="2: RealizarDevolucao(codigo, data)\l3: ProximaReservaDe(livro)\l"];
+  b    -> b    [label="2.1: BuscarExemplar(codigo)\l2.2: localizarEmprestimoAtivo()\l2.5: AplicarMulta(emp)\l"];
+  b    -> emp  [label="2.3: RegistrarDevolucao(data)\l2.5.1: DiasAtraso(DataDevolucao)\l2.5.3: [dias > 0] AnexarMulta(mu)\l"];
+  b    -> e    [label="2.4: MarcarDevolvido()"];
+  b    -> mu   [label="2.5.2: [dias > 0] «create»\lMulta(emp, dias, valorPorDia)\l"];
+}

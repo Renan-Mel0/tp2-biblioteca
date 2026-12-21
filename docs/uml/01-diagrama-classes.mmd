@@ -1,0 +1,166 @@
+classDiagram
+direction TB
+
+class TipoMembro {
+  <<enumeration>>
+  Aluno
+  Professor
+  Funcionario
+}
+
+class EstadoConservacao {
+  <<enumeration>>
+  Novo
+  Bom
+  Regular
+  Danificado
+}
+
+class RegrasBiblioteca {
+  <<static>>
+  +PrazoPadraoDias : int = 14$
+  +LimiteEmprestimosSimultaneos : int = 3$
+  +MultaPorDia : decimal = 1,00$
+}
+
+class Livro {
+  -_exemplares : List~Exemplar~
+  +Titulo : string
+  +Autor : string
+  +Isbn : string
+  +Exemplares : IReadOnlyList~Exemplar~
+  +TemExemplarDisponivel : bool
+  +TemExemplarEmprestado : bool
+  +Livro(titulo, autor, isbn)
+  +AdicionarExemplar(codigo, estado) Exemplar
+  +Corresponde(termo) bool
+  +NormalizarIsbn(isbn)$ string
+}
+
+class Exemplar {
+  +CodigoPatrimonio : string
+  +Estado : EstadoConservacao
+  +Livro : Livro
+  +Emprestado : bool
+  +Disponivel : bool
+  ~Exemplar(livro, codigo, estado)
+  +AtualizarEstado(novo) void
+  ~MarcarEmprestado() void
+  ~MarcarDevolvido() void
+}
+
+class Membro {
+  <<abstract>>
+  +Nome : string
+  +Matricula : string
+  +Tipo : TipoMembro*
+  +PrazoEmprestimoDias : int
+  +LimiteEmprestimos : int
+  #Membro(nome, matricula)
+  +Descricao() string
+}
+
+class Aluno {
+  +Aluno(nome, matricula)
+  +Tipo : TipoMembro
+}
+class Professor {
+  +Professor(nome, matricula)
+  +Tipo : TipoMembro
+}
+class Funcionario {
+  +Funcionario(nome, matricula)
+  +Tipo : TipoMembro
+}
+
+class Emprestimo {
+  +Exemplar : Exemplar
+  +Membro : Membro
+  +DataRetirada : DateTime
+  +PrazoDevolucao : DateTime
+  +DataDevolucao : DateTime?
+  +Multa : Multa?
+  +Ativo : bool
+  ~Emprestimo(exemplar, membro, dataRetirada)
+  +DiasAtraso(referencia) int
+  ~RegistrarDevolucao(data) void
+  ~AnexarMulta(multa) void
+}
+
+class Multa {
+  +Emprestimo : Emprestimo
+  +DiasAtraso : int
+  +ValorPorDia : decimal
+  +Valor : decimal
+  +Paga : bool
+  ~Multa(emprestimo, diasAtraso, valorPorDia)
+  +RegistrarPagamento() void
+}
+
+class Reserva {
+  +Livro : Livro
+  +Membro : Membro
+  +DataReserva : DateTime
+  +Ativa : bool
+  ~Reserva(livro, membro, data)
+  ~Atender() void
+  +Cancelar() void
+}
+
+class Biblioteca {
+  -_acervo : Dictionary~string, Livro~
+  -_exemplares : Dictionary~string, Exemplar~
+  -_membros : Dictionary~string, Membro~
+  -_emprestimos : List~Emprestimo~
+  -_reservas : List~Reserva~
+  -_multas : List~Multa~
+  +Nome : string
+  +Biblioteca(nome)
+  +Emprestimos : IReadOnlyList~Emprestimo~
+  +Reservas : IReadOnlyList~Reserva~
+  +Multas : IReadOnlyList~Multa~
+  +CadastrarLivro(titulo, autor, isbn) Livro
+  +CadastrarExemplar(isbn, codigo, estado) Exemplar
+  +CadastrarMembro(tipo, nome, matricula) Membro
+  +ConsultarAcervo(termo) IReadOnlyList~Livro~
+  +BuscarLivro(isbn) Livro
+  +BuscarMembro(matricula) Membro
+  +BuscarExemplar(codigo) Exemplar
+  +RealizarEmprestimo(matricula, codigo, data) Emprestimo
+  +RealizarDevolucao(codigo, data) Emprestimo
+  +ReservarLivro(isbn, matricula, data) Reserva
+  +ProximaReservaDe(livro) Reserva?
+  +EmprestimosAtivosDe(matricula) IReadOnlyList~Emprestimo~
+  -AplicarMulta(emprestimo) Multa?
+}
+
+class Menu {
+  <<fronteira>>
+  -_biblioteca : Biblioteca
+  +Menu(biblioteca)
+  +Executar() void
+}
+
+Membro <|-- Aluno
+Membro <|-- Professor
+Membro <|-- Funcionario
+
+Livro "1" *-- "0..*" Exemplar : possui
+Emprestimo "1" *-- "0..1" Multa : gera
+Biblioteca "1" *-- "0..*" Livro : acervo
+Biblioteca "1" *-- "0..*" Membro : membros
+Biblioteca "1" *-- "0..*" Emprestimo
+Biblioteca "1" *-- "0..*" Reserva
+Biblioteca "1" o-- "0..*" Multa
+
+Emprestimo "0..*" --> "1" Exemplar
+Emprestimo "0..*" --> "1" Membro
+Reserva "0..*" --> "1" Livro
+Reserva "0..*" --> "1" Membro
+Menu --> Biblioteca
+
+Exemplar ..> EstadoConservacao
+Membro ..> TipoMembro
+Membro ..> RegrasBiblioteca
+Multa ..> RegrasBiblioteca
+Biblioteca ..> RegrasBiblioteca

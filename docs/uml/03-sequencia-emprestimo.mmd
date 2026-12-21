@@ -1,0 +1,35 @@
+sequenceDiagram
+autonumber
+actor bib as Bibliotecário
+participant menu as :Menu
+participant b as b:Biblioteca
+participant m as m:Membro
+participant e as e:Exemplar
+participant emp as emp:Emprestimo
+participant r as r:Reserva
+
+bib->>menu: solicitar empréstimo(matricula, codigo)
+menu->>b: RealizarEmprestimo(matricula, codigo, data)
+b->>b: BuscarMembro(matricula)
+b->>b: BuscarExemplar(codigo)
+b->>e: Disponivel
+e-->>b: bool
+alt exemplar indisponível
+  b--)menu: throw ExemplarIndisponivelException
+end
+b->>b: EmprestimosAtivosDe(matricula)
+b->>m: LimiteEmprestimos
+m-->>b: int
+alt ativos >= limite (3)
+  b--)menu: throw LimiteEmprestimosExcedidoException
+end
+b->>+emp: «create» Emprestimo(e, m, data)
+emp->>m: PrazoEmprestimoDias
+m-->>emp: 14
+emp-->>-b: emprestimo (PrazoDevolucao = data + 14 dias)
+b->>e: MarcarEmprestado()
+opt membro possui reserva ativa do livro
+  b->>r: Atender()
+end
+b-->>menu: emprestimo
+menu-->>bib: comprovante (prazo de devolução)
